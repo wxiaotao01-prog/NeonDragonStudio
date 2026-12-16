@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>氖龙工作室 · 工位实况</title
+  ><link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="studio.css" />
+  <link rel="stylesheet" href="motion.css" />
+  <body>
+    <header>
+      <svg viewBox="0 0 48 48" fill="none">
+        <rect width="48" height="48" fill="#3c3258" rx="14" />
+        <path
+          d="M9 26 10 11 20 17Q24 16 28 17L38 11 39 26Q40 38 24 38T9 26"
+          stroke="#d2baff"
+          stroke-width="2.4"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M17 25v3m14-3v3m-9 3q2 3 4 0"
+          stroke="#d2baff"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+        <path d="m24 4 2 5 4 1-4 1-2 5-2-5-4-1 4-1Z" fill="#78e4c6" />
+      </svg>
+      <div>
+        <h1>氖龙工作室</h1>
+        <small>NEON DRAGON STUDIO</small>
+      </div>
+      <div id="switch">
+        <button id="viewOffice" class="on">工位实况</button><button id="viewJobs">派单记录</button>
+      </div>
+      <div class="grow"></div>
+      <span id="metrics"></span><span id="live">连接中</span><button id="pause">暂停刷新</button
+      ><button id="sync">刷新</button>
+    </header>
+    <section id="studio">
+      <div class="scene">
+        <div class="sky" aria-hidden="true"></div>
+        <div id="sparkles" aria-hidden="true"></div>
+        <div class="studioBar">
+          <div class="counter">
+            <span class="totalText" id="total">0 人工作中</span>
+            <span class="gptdot"
+              ><svg viewBox="0 0 26 24" aria-hidden="true">
+                <path
+                  fill="#e9dfff"
+                  d="M9 8C6 6 6 3 7 1Q0 6 4 13Q1 22 13 22Q25 22 22 13Q26 6 19 1Q20 6 17 8Q13 6 9 8Z"
+                />
+                <path d="M9 14v2m8-2v2" stroke="#513c83" stroke-width="2" stroke-linecap="round" /></svg
+              >GPT <b id="dragons">0</b></span
+            >
+            <span class="catdot"
+              ><svg viewBox="0 0 26 24" aria-hidden="true">
+                <path fill="#bdb3ff" d="M3 12L2 3L10 7Q13 6 16 7L24 3L23 12Q24 22 13 22Q2 22 3 12" />
+                <path d="M9 14v2m8-2v2" stroke="#493378" stroke-width="2" stroke-linecap="round" />
+                <path d="M20 0L21 4L25 5L21 6L20 10L19 6L15 5L19 4Z" fill="#ffeea7" /></svg
+              >Gemini <b id="cats">0</b></span
+            >
+          </div>
+          <span class="grow"></span>
+          <span id="hint"></span>
+          <div class="roomTools">
+            <button id="preview">全员演示</button>
+            <button id="motion" title="暂停动画" aria-label="暂停动画"></button>
+          </div>
+        </div>
+        <div class="room" id="room"><div id="chairs"></div></div>
+        <div id="info" hidden></div>
+      </div>
+    </section>
+    <main>
+      <aside>
+        <nav id="tabs"></nav>
+        <input id="search" placeholder="搜索派单、回复、目录或 ID" type="search" aria-label="搜索" />
+        <div id="list"></div>
+      </aside>
+      <article id="detail"></article>
+    </main>
+    <footer>
+      <span id="foot"></span><span id="notice" role="status"></span>
+      <span id="officeTip">点击工位查看详情 · 仅限本机</span>
+      <button id="credit" aria-haspopup="dialog">角色原设 · ZipZipPipe</button>
+      <span>仅限本机 · 只读 · 已回复不代表已验收</span>
+    </footer>
+    <dialog id="credits" aria-labelledby="creditTitle">
+      <form method="dialog"><button aria-label="关闭署名">×</button></form>
+      <small>NEON DRAGON STUDIO　/　0.1.0</small>
+      <h2 id="creditTitle">角色与创作说明</h2>
+      <p>
+        GPT 龙娘与 Gemini 猫娘的角色原设来自
+        <a href="https://space.bilibili.com/4168597" target="_blank" rel="noopener noreferrer"
+          >ZipZipPipe</a
+        >。 氖龙工作室参考其设计，用 AI 重新生成了这组工位插画。
+      </p>
+      <p>
+        这是非官方同人项目。MIT 许可适用于程序代码。角色工位图不适用 MIT，本项目不授予角色图商用权。
+      </p>
+      <a href="https://www.bilibili.com/video/BV1tE9XBbErS/" target="_blank" rel="noopener noreferrer"
+        >查看《大AI和小AI们》 ↗</a
+      >
+    </dialog>
+
+    <script src="jobs.js"></script>
+    <script src="office.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

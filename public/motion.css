@@ -1,0 +1,239 @@
+@keyframes twink {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.89;
+  }
+}
+
+@keyframes keys {
+  0%,
+  20%,
+  42%,
+  68%,
+  100% {
+    opacity: 0;
+  }
+  9%,
+  31%,
+  56% {
+    opacity: 1;
+  }
+}
+
+@keyframes eyelid {
+  0%,
+  58%,
+  62%,
+  100% {
+    opacity: 0;
+  }
+  59%,
+  61% {
+    opacity: 1;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  20%,
+  70% {
+    opacity: 0.85;
+  }
+  94% {
+    opacity: 0;
+    transform: translate(7px, -23px);
+  }
+}
+
+@keyframes meter {
+  0%,
+  100% {
+    height: 3px;
+  }
+  55% {
+    height: 12px;
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(5deg);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1) rotate(65deg);
+  }
+}
+
+@keyframes hoverHeart {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(2px) rotate(-14deg);
+  }
+  30% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0;
+    transform: translateY(-25px) rotate(12deg);
+  }
+}
+
+@keyframes slidein {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hand {
+  clip-path: polygon(40% 77%, 53% 73%, 64% 74%, 69% 81%, 60% 92%, 41% 92%);
+  animation: keys var(--speed) steps(1) var(--lag) infinite;
+}
+
+.kitten .hand {
+  clip-path: polygon(43% 76%, 59% 72%, 72% 74%, 73% 92%, 62% 92%, 44% 90%);
+}
+
+.lids {
+  clip-path: polygon(39% 43%, 64% 38%, 67% 44%, 61% 56%, 48% 58%, 41% 56%);
+  animation: eyelid 4.7s steps(1) var(--lag) infinite;
+}
+
+.kitten .lids {
+  clip-path: polygon(46% 42%, 71% 36%, 74% 45%, 69% 54%, 56% 56%, 47% 56%);
+}
+
+.tag .action .bands {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 13px;
+  height: 13px;
+}
+
+.tag .bands i {
+  display: block;
+  background: #8bf1c7;
+  width: 2px;
+  box-shadow: none;
+  border-radius: 3px;
+  height: 6px;
+  animation: meter 0.88s ease-in-out infinite var(--lag);
+}
+
+.tag .bands i:nth-child(2) {
+  animation-delay: calc(var(--lag) - 0.22s);
+  height: 11px;
+}
+.tag .bands i:nth-child(3) {
+  animation-delay: calc(var(--lag) + 0.4s);
+  height: 8px;
+}
+.tag .bands i:nth-child(4) {
+  animation-delay: calc(var(--lag) + 0.17s);
+}
+
+.fx {
+  position: absolute;
+  left: 22%;
+  top: 27%;
+  color: #fff4f2;
+  text-shadow:
+    0 0 8px #cf95ff,
+    0 1px 3px #3e2850;
+  font:
+    bold 17px/1 'Segoe UI',
+    sans-serif;
+  opacity: 0;
+  animation: breathe 3.1s ease infinite var(--lag);
+}
+
+.fx.second {
+  left: 18%;
+  top: 24%;
+  animation-delay: calc(var(--lag) - 1.3s);
+  font-size: 14px;
+}
+
+.kitten[data-pose='sleep'] .fx {
+  top: 48%;
+}
+
+[data-pose='game'] .fx {
+  left: 75%;
+  top: 26%;
+  font-size: 19px;
+  color: #ffafd4;
+  animation-name: hoverHeart;
+}
+
+[data-pose='game'] .second {
+  left: 82%;
+  top: 32%;
+  font-size: 15px;
+}
+
+[data-pose='snack'] .fx {
+  color: #fff6ac;
+  animation-name: sparkle;
+  left: 79%;
+  top: 33%;
+}
+
+[data-pose='snack'] .second {
+  left: 74%;
+  top: 24%;
+  color: #ffe9fc;
+}
+
+.working .fx {
+  animation: sparkle 3s linear infinite var(--lag);
+  left: 20%;
+  top: 61%;
+  font-size: 16px;
+}
+
+.kitten.working .fx {
+  left: 24%;
+  top: 62%;
+}
+
+.working .second,
+.kitten.working .second {
+  left: 87%;
+  top: 39%;
+  animation-delay: calc(var(--lag) - 1.1s);
+  color: #ffdf99;
+}
+
+.seat .portrait {
+  animation: slidein 0.4s ease-out both;
+}
+
+.still .seat *,
+.still #sparkles *,
+.logs .seat *,
+body.hidden .seat *,
+body.hidden #sparkles * {
+  animation: none !important;
+}
+
+#info button:hover {
+  background: #54487d;
+}

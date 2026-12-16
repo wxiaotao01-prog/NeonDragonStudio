@@ -1,0 +1,13 @@
+node_modules/
+.env*
+*.log
+*.db*
+*.sqlite*
+*.jsonl
+*.bak
+.DS_Store
+Thumbs.db
+local/
+coverage/
+playwright-report/
+test-results/
